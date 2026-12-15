@@ -1,8 +1,13 @@
 import tempfile
 from pathlib import Path
 import streamlit as st
-import streamlit.components.v1 as components
-components.html("<script>if (!window.parent.document.querySelector('meta[name=google-site-verification]')) {const m = window.parent.document.createElement('meta');m.name = 'google-site-verification';m.content = 'LKyY3f7Z56ITceC5PWRd3g73-mGfnEe8gPKGZrztQTU';window.parent.document.head.appendChild(m);}</script>", height=0)
+import pathlib
+_st_index = pathlib.Path(st.__file__).parent / 'static' / 'index.html'
+_meta_tag = '<meta name="google-site-verification" content="LKyY3f7Z56ITceC5PWRd3g73-mGfnEe8gPKGZrztQTU" />'
+if _st_index.exists():
+    _html = _st_index.read_text(encoding='utf-8')
+    if _meta_tag not in _html:
+        _st_index.write_text(_html.replace('<head>', '<head>' + _meta_tag, 1), encoding='utf-8')
 from mailhygiene.processor import clean_csv_file, validate_single_email
 
 st.set_page_config(page_title="MailHygiene - Email List Cleaner", page_icon="✉️", layout="centered")
