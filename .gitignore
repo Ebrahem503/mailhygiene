@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+test_contacts.csv
+clean_emails.csv
+rejected_emails.csv
